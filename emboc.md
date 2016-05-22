@@ -57,6 +57,8 @@ emboc(Embedded board communication protocol) は、組み込みボードとRubic
 
 ### datagramヘッダ(datagram\_header)
 
+本プロトコルは、TFTPと違いUDP上で送受信されるものではない。そのため、以下のヘッダを持つ。
+
 |Offset|Size|Name      |Description|
 |-----:|---:|:---------|:----------|
 |     0|   2|length    |データ長|
