@@ -69,6 +69,18 @@ emboc(Embedded board communication protocol) は、組み込みボードとRubic
   * start\_of\_packetの直後(＝datagramヘッダ先頭)からend\_of\_packetの直前までのチェックサムを格納する。
   * データ長が奇数バイトの場合、末尾に1バイトの0x00が付加されているものとして計算する。
   * 計算アルゴリズムはUDPやTCPで使用されているものと同じである。ただし計算結果がちょうど0となった場合、チェックサムを使用しない場合の0と区別するため、全ビットを反転し0xffffを格納する。
+```javascript:checksum.js
+// チェックサム計算例
+// dataは入力データであり、16-bit値の配列とする。
+function checksum(data) {
+  var val, sum = 0;
+  for(val in data) {
+    sum += val;
+    if (sum > 0xffff) sum -= 0xffff;
+  }
+  return (sum ^ 0xffff);
+}
+```
 
 ### TFTPヘッダ(tftp\_header)およびTFTPパケット本体(tftp\_packet)
 
