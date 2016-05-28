@@ -8,7 +8,7 @@ emboc(Embedded board communication protocol) は、組み込みボードとRubic
 
 ## 目的
 
-本プロトコルは、制御アプリケーションおよびターゲット側の資産を共通化することによる開発効率の向上、通信の信頼性向上のために定められている。
+本プロトコルは、制御アプリケーションおよび組み込みボードの資産を共通化することによる開発効率の向上、通信の信頼性向上のために定められている。
 
 ## 用語
 
@@ -127,14 +127,14 @@ TFTPでは1～6のオペコードが用いられているが、本プロトコ�
 | Native mode |                            | emboc mode |      | EmbocEnter
 +-------------+  <-----------------------  +------------+  <---+
                    Reset/Disconnection/
-                       EmbocExit
+                       EmbocLeave
 ```
 
 ### 通信モード遷移図(emboc通信モードのみを持つ組み込みボード)
 
 ```
 +------------+  ----+  EmbocEnter/
-| emboc mode |      |  EmbocExit/
+| emboc mode |      |  EmbocLeave/
 +------------+  <---+  Reset/Disconnection
 ```
 
@@ -150,7 +150,7 @@ TFTPでは1～6のオペコードが用いられているが、本プロトコ�
  EOP  SOP  NZL  SZH  SZL  CSH  CSL  OPH  OPL  EOP
 ```
 
-### EmbocExitパケット
+### EmbocLeaveパケット
 
 前述の通り、オペコード0x5202を持つパケットであり、以下の9バイトのシーケンスとなる。
 
